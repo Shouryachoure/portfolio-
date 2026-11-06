@@ -11,8 +11,8 @@ import { ResumeModal } from "./ResumeModal";
 const ThreeCanvas = dynamic(() => import("./ThreeCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="relative w-full h-[360px] sm:h-[440px] md:h-[520px] lg:h-[580px] flex items-center justify-center">
-      <div className="w-36 h-36 rounded-full border border-violet-500/10 animate-pulse" />
+    <div className="relative w-full h-[320px] sm:h-[440px] md:h-[520px] lg:h-[580px] flex items-center justify-center pointer-events-none select-none">
+      <div className="w-[260px] h-[260px] rounded-full bg-violet-600/10 blur-[80px]" />
     </div>
   ),
 });
@@ -49,7 +49,7 @@ export function Hero() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-bold tracking-tight text-white font-heading leading-[1.08] mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-bold tracking-tight text-white font-heading leading-[1.1] mb-6">
               Engineering the future,<br />
               one <span className="text-violet-400">idea</span> at a time.
             </h1>

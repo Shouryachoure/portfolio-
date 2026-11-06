@@ -86,6 +86,8 @@ export function Projects() {
               <div className="absolute right-[-5%] bottom-[-15%] w-48 h-48 rounded-full bg-indigo-500/20 blur-[25px]" />
               {/* Planetary / Horizon Curvature */}
               <svg
+                width="256"
+                height="256"
                 className="absolute right-[-15%] bottom-[-25%] w-64 h-64 opacity-85 group-hover:opacity-100 transition-opacity"
                 viewBox="0 0 200 200"
                 fill="none"
@@ -150,6 +152,8 @@ export function Projects() {
               <div className="absolute right-[25%] top-[10%] w-24 h-24 rounded-full bg-blue-500/20 blur-[25px]" />
               {/* Stylized Ambulance Silhouette in Dark Mist */}
               <svg
+                width="224"
+                height="156"
                 className="absolute right-[-5%] bottom-[-5%] w-56 h-40 opacity-80 group-hover:opacity-100 transition-opacity"
                 viewBox="0 0 200 140"
                 fill="none"
@@ -224,6 +228,8 @@ export function Projects() {
               <div className="absolute right-[-10%] bottom-[-15%] w-48 h-48 rounded-full bg-teal-600/20 blur-[35px] group-hover:bg-teal-500/30 transition-colors" />
               {/* Stylized Heavy Cast-Iron Dumbbell */}
               <svg
+                width="224"
+                height="192"
                 className="absolute right-[-5%] bottom-[-15%] w-56 h-48 opacity-75 group-hover:opacity-95 transition-opacity"
                 viewBox="0 0 200 160"
                 fill="none"
