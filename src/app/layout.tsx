@@ -19,7 +19,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  themeColor: "#040407",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -127,7 +127,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#030712] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-white">
+      <body className="min-h-screen bg-[#040407] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-white">
         <CustomCursor />
         <CommandPalette />
         {children}

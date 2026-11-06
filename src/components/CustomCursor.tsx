@@ -68,21 +68,21 @@ export function CustomCursor() {
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
       {/* Outer subtle glow circle */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-sky-400/40 pointer-events-none mix-blend-screen"
+        className="fixed top-0 left-0 rounded-full border border-violet-400/40 pointer-events-none mix-blend-screen"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: "-50%",
           translateY: "-50%",
-          width: isHovered ? 48 : 28,
-          height: isHovered ? 48 : 28,
-          backgroundColor: isHovered ? "rgba(56, 189, 248, 0.12)" : "transparent",
+          width: isHovered ? 44 : 26,
+          height: isHovered ? 44 : 26,
+          backgroundColor: isHovered ? "rgba(139, 92, 246, 0.12)" : "transparent",
           transition: "width 0.2s ease, height 0.2s ease, background-color 0.2s ease",
         }}
       />
       {/* Center pinpoint */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-sky-400 pointer-events-none shadow-[0_0_8px_rgba(56,189,248,0.8)]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-violet-400 pointer-events-none shadow-[0_0_8px_rgba(139,92,246,0.6)]"
         style={{
           x: cursorX,
           y: cursorY,

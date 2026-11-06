@@ -11,7 +11,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 flex flex-col selection:bg-sky-500/30 selection:text-white">
+    <div className="relative min-h-screen bg-[#040407] text-slate-100 flex flex-col selection:bg-violet-500/30 selection:text-white">
       {/* Floating Glassmorphic Navbar */}
       <Navbar />
 

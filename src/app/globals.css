@@ -2,19 +2,20 @@
 
 @layer base {
   :root {
-    --background: #030712;
+    --background: #040407;
     --foreground: #f8fafc;
     --font-space-grotesk: var(--font-space), "Space Grotesk", sans-serif;
-    --font-inter: var(--font-inter), "Inter", sans-serif;
+    --font-inter: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.07);
   }
 
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    background-color: #040407;
   }
 
   body {
@@ -22,80 +23,54 @@
     color: var(--foreground);
     font-family: var(--font-inter);
     overflow-x: hidden;
-    selection-background-color: #38bdf8;
-    selection-color: #030712;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.35);
+    background-color: rgba(139, 92, 246, 0.35);
     color: #ffffff;
   }
 }
 
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Subtle, Restrained Surface Cards */
+.editorial-card {
+  background: rgba(12, 12, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-hover {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-panel-hover:hover {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.15);
-}
-
-.glass-pill {
-  background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Custom Scrollbar */
+.editorial-card:hover {
+  background: rgba(16, 16, 24, 0.85);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.editorial-pill {
+  background: rgba(15, 15, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Minimal Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #040407;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #1e1e28;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #7c3aed;
 }
 
 /* Typography Headings */
 h1, h2, h3, h4, .font-heading {
   font-family: var(--font-space-grotesk);
-}
-
-/* Glow Keyframes */
-@keyframes ambientGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.08);
-  }
-}
-
-.animate-ambient-glow {
-  animation: ambientGlow 8s ease-in-out infinite;
 }

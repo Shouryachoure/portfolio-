@@ -4,7 +4,7 @@ export const personalData: PersonalInfo = {
   name: "Shourya Choure",
   headline: "Engineering the future, one idea at a time.",
   intro: "Hi, I'm Shourya Choure.",
-  role: "AI & Machine Learning Engineer | Full-Stack Developer | AI Product Builder",
+  role: "AI/ML Engineer | Full-Stack Developer | Product Builder",
   supportingText:
     "I build intelligent applications, scalable software systems, and technology-driven products that solve real-world problems.",
   location: "Nagpur, India",
