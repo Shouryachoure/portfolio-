@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02040c"/>
+      <stop offset="50%" stop-color="#070c1e"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#02040c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="950" cy="315" r="350" fill="url(#glow)"/>
+
+  <!-- Grid accent lines -->
+  <g opacity="0.1" stroke="#38bdf8" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="630"/>
+    <line x1="1120" y1="0" x2="1120" y2="630"/>
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="550" x2="1200" y2="550"/>
+  </g>
+
+  <!-- Brand Monogram -->
+  <g transform="translate(100, 110)">
+    <rect width="54" height="54" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="27" y="36" fill="#38bdf8" font-family="system-ui, sans-serif" font-weight="bold" font-size="24" text-anchor="middle">S</text>
+    <text x="75" y="36" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="700" font-size="26" letter-spacing="2">SHOURYA.</text>
+  </g>
+
+  <!-- Main Headline -->
+  <g transform="translate(100, 260)">
+    <text x="0" y="0" fill="#94a3b8" font-family="monospace" font-size="16" letter-spacing="3">AI &amp; MACHINE LEARNING ENGINEER // FULL-STACK DEVELOPER</text>
+    <text x="0" y="65" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="54" letter-spacing="-1">Engineering the future,</text>
+    <text x="0" y="130" fill="url(#accent)" font-family="system-ui, sans-serif" font-weight="800" font-size="54" letter-spacing="-1">one idea at a time.</text>
+    <text x="0" y="190" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="20">Next-generation systems, autonomous AI agents &amp; scalable web products.</text>
+  </g>
+
+  <!-- Geometric 3D graphic representation on right -->
+  <g transform="translate(950, 315)">
+    <circle cx="0" cy="0" r="140" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="100" fill="none" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <polygon points="0,-70 60,35 -60,35" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="#38bdf8"/>
+  </g>
+</svg>

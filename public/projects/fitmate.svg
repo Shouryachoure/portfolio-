@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040914"/>
+      <stop offset="50%" stop-color="#0a1226"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="grad-ring1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="grad-ring2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="grad-ring3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="50" y="70" fill="#38bdf8" font-family="monospace" font-size="12" opacity="0.8">FITMATE // NUTRITION &amp; WORKOUT ANALYTICS</text>
+  <text x="50" y="90" fill="#64748b" font-family="monospace" font-size="11" opacity="0.6">PERSONALIZED TRACKING PROTOCOL // SUPABASE REAL-TIME</text>
+  <text x="750" y="70" fill="#10b981" font-family="monospace" font-size="12" text-anchor="end">GOALS: 92% ADHERENCE</text>
+
+  <!-- Macro Progress Rings -->
+  <g transform="translate(250, 260)">
+    <!-- Calories ring -->
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#1e293b" stroke-width="12"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="url(#grad-ring1)" stroke-width="12"
+            stroke-dasharray="690" stroke-dashoffset="180" stroke-linecap="round"/>
+
+    <!-- Protein ring -->
+    <circle cx="0" cy="0" r="86" fill="none" stroke="#1e293b" stroke-width="10"/>
+    <circle cx="0" cy="0" r="86" fill="none" stroke="url(#grad-ring2)" stroke-width="10"
+            stroke-dasharray="540" stroke-dashoffset="120" stroke-linecap="round"/>
+
+    <!-- Carbs / Activity ring -->
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="0" cy="0" r="64" fill="none" stroke="url(#grad-ring3)" stroke-width="8"
+            stroke-dasharray="400" stroke-dashoffset="90" stroke-linecap="round"/>
+
+    <text x="0" y="-8" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="22" text-anchor="middle">2,450</text>
+    <text x="0" y="16" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">KCAL TARGET</text>
+  </g>
+
+  <!-- Metric Badges & Chart on Right -->
+  <g transform="translate(470, 150)">
+    <!-- Background Card -->
+    <rect x="0" y="0" width="280" height="230" rx="12" fill="#0f172a" fill-opacity="0.6" stroke="#334155" stroke-width="1"/>
+    
+    <text x="24" y="36" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="600">Weekly Workout Volume</text>
+    <text x="24" y="54" fill="#64748b" font-family="sans-serif" font-size="11">Progressive overload metric</text>
+
+    <!-- Bar Chart -->
+    <g transform="translate(24, 180)">
+      <!-- Grid lines -->
+      <line x1="0" y1="0" x2="230" y2="0" stroke="#1e293b" stroke-width="1"/>
+      <line x1="0" y1="-50" x2="230" y2="-50" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="0" y1="-100" x2="230" y2="-100" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <!-- Bars -->
+      <rect x="10" y="-60" width="18" height="60" rx="3" fill="#38bdf8"/>
+      <rect x="42" y="-85" width="18" height="85" rx="3" fill="#38bdf8"/>
+      <rect x="74" y="-70" width="18" height="70" rx="3" fill="#818cf8"/>
+      <rect x="106" y="-105" width="18" height="105" rx="3" fill="#38bdf8"/>
+      <rect x="138" y="-95" width="18" height="95" rx="3" fill="#a855f7"/>
+      <rect x="170" y="-115" width="18" height="115" rx="3" fill="#38bdf8"/>
+      <rect x="202" y="-125" width="18" height="125" rx="3" fill="#0ea5e9"/>
+
+      <text x="19" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">M</text>
+      <text x="51" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">T</text>
+      <text x="83" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">W</text>
+      <text x="115" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">T</text>
+      <text x="147" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">F</text>
+      <text x="179" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">S</text>
+      <text x="211" y="16" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">S</text>
+    </g>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(140, 420)" font-family="sans-serif" font-size="11">
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+    <text x="12" y="4" fill="#cbd5e1">Calories (Burned / In)</text>
+
+    <circle cx="180" cy="0" r="5" fill="#a855f7"/>
+    <text x="192" y="4" fill="#cbd5e1">Protein Intake (g)</text>
+
+    <circle cx="340" cy="0" r="5" fill="#10b981"/>
+    <text x="352" y="4" fill="#cbd5e1">Hydration &amp; Macros</text>
+  </g>
+</svg>
