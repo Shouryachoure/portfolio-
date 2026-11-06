@@ -21,3 +21,4 @@ export const educationData: EducationItem = {
     "Discrete Mathematics & Probability",
   ],
 };
+

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02040b"/>
+      <stop offset="50%" stop-color="#070c1e"/>
+      <stop offset="100%" stop-color="#020512"/>
+    </linearGradient>
+    <linearGradient id="cyan-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="purple-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="emerald-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="box-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="640" fill="url(#bg)"/>
+
+  <!-- Grid lines -->
+  <g opacity="0.08" stroke="#38bdf8" stroke-width="0.75">
+    <line x1="50" y1="0" x2="50" y2="640"/>
+    <line x1="950" y1="0" x2="950" y2="640"/>
+    <line x1="0" y1="60" x2="1000" y2="60"/>
+    <line x1="0" y1="580" x2="1000" y2="580"/>
+  </g>
+
+  <!-- Title & Status Header -->
+  <text x="60" y="44" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">CYPHER_OS // SYSTEM ARCHITECTURE MATRIX</text>
+  <text x="60" y="62" fill="#64748b" font-family="monospace" font-size="11">LAYERED MULTI-MODAL REASONING &amp; REAL-TIME VOICE PIPELINE</text>
+  <rect x="760" y="32" width="180" height="26" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <circle cx="776" cy="45" r="4" fill="#10b981"/>
+  <text x="788" y="49" fill="#10b981" font-family="monospace" font-size="10">FLAGSHIP INITIATIVE</text>
+
+  <!-- 1. Real-time Audio & WebRTC Ingestion Layer -->
+  <g transform="translate(60, 95)">
+    <rect width="880" height="85" rx="12" fill="#0f172a" fill-opacity="0.8" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="0"/>
+    <rect x="0" y="0" width="880" height="28" rx="12" fill="#0284c7" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">01 // REAL-TIME VOICE STREAMING &amp; I/O PIPELINE</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">LATENCY TARGET: &lt;450ms</text>
+
+    <!-- Sub-blocks inside Layer 1 -->
+    <g transform="translate(20, 36)" font-family="sans-serif" font-size="11">
+      <rect x="0" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="22" fill="#f8fafc" font-weight="600">LiveKit Audio Ingestion</text>
+      <text x="175" y="22" fill="#38bdf8" font-family="monospace" font-size="9">[WebRTC Room]</text>
+
+      <rect x="290" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="304" y="22" fill="#f8fafc" font-weight="600">Sarvam AI STT</text>
+      <text x="430" y="22" fill="#a78bfa" font-family="monospace" font-size="9">[Indic Speech Stream]</text>
+
+      <rect x="580" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="594" y="22" fill="#f8fafc" font-weight="600">OpenAI TTS &amp; Stream</text>
+      <text x="735" y="22" fill="#34d399" font-family="monospace" font-size="9">[Audio Out Chunking]</text>
+    </g>
+  </g>
+
+  <!-- Connective stream arrow -->
+  <line x1="500" y1="180" x2="500" y2="205" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+  <polygon points="500,210 495,200 505,200" fill="#38bdf8"/>
+
+  <!-- 2. FastAPI Asynchronous Core & Service Mesh Layer -->
+  <g transform="translate(60, 215)">
+    <rect width="880" height="95" rx="12" fill="#0f172a" fill-opacity="0.8" stroke="#818cf8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="880" height="28" rx="12" fill="#6366f1" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#a5b4fc" font-family="monospace" font-size="11" font-weight="bold">02 // FASTAPI ASYNCHRONOUS BACKEND &amp; AGENT ORCHESTRATION</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">EVENT LOOP: PYTHON 3.11</text>
+
+    <g transform="translate(20, 38)" font-family="sans-serif" font-size="11">
+      <rect x="0" y="0" width="195" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="20" fill="#ffffff" font-weight="600">WebSocket Dispatch</text>
+      <text x="14" y="34" fill="#94a3b8" font-size="9">Sub-millisecond frame push</text>
+
+      <rect x="215" y="0" width="195" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="229" y="20" fill="#ffffff" font-weight="600">Agent State Machine</text>
+      <text x="229" y="34" fill="#94a3b8" font-size="9">Session memory &amp; turns</text>
+
+      <rect x="430" y="0" width="195" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="444" y="20" fill="#ffffff" font-weight="600">Tool Calling Router</text>
+      <text x="444" y="34" fill="#94a3b8" font-size="9">Structured JSON schema</text>
+
+      <rect x="645" y="0" width="195" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="659" y="20" fill="#ffffff" font-weight="600">Context Window Buffer</text>
+      <text x="659" y="34" fill="#94a3b8" font-size="9">Dynamic token pruning</text>
+    </g>
+  </g>
+
+  <!-- Connective stream arrow -->
+  <line x1="500" y1="310" x2="500" y2="335" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4"/>
+  <polygon points="500,340 495,330 505,330" fill="#818cf8"/>
+
+  <!-- 3. Multi-LLM Provider Integration Grid -->
+  <g transform="translate(60, 345)">
+    <rect width="880" height="110" rx="12" fill="#0f172a" fill-opacity="0.8" stroke="#c084fc" stroke-width="1.2"/>
+    <rect x="0" y="0" width="880" height="28" rx="12" fill="#a855f7" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#e9d5ff" font-family="monospace" font-size="11" font-weight="bold">03 // DIVERSE LLM INFERENCE &amp; MULTI-PROVIDER INTEGRATION</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">FAILOVER &amp; HIGH CONCURRENCY</text>
+
+    <g transform="translate(20, 38)" font-family="sans-serif" font-size="11">
+      <!-- Gemini Card -->
+      <rect x="0" y="0" width="260" height="56" rx="8" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1"/>
+      <text x="14" y="24" fill="#ffffff" font-weight="700">Google Gemini API</text>
+      <text x="14" y="42" fill="#a78bfa" font-size="10">Deep multimodal reasoning &amp; system prompts</text>
+      <circle cx="240" cy="22" r="5" fill="#10b981"/>
+
+      <!-- Groq Card -->
+      <rect x="290" y="0" width="260" height="56" rx="8" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1"/>
+      <text x="304" y="24" fill="#ffffff" font-weight="700">Groq LPU Inference</text>
+      <text x="304" y="42" fill="#a78bfa" font-size="10">Ultra-low TTFT (~120ms) for conversational flow</text>
+      <circle cx="530" cy="22" r="5" fill="#10b981"/>
+
+      <!-- Ollama Card -->
+      <rect x="580" y="0" width="260" height="56" rx="8" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1"/>
+      <text x="594" y="24" fill="#ffffff" font-weight="700">Ollama Local Engine</text>
+      <text x="594" y="42" fill="#a78bfa" font-size="10">Offline privacy-first edge fallback runtime</text>
+      <circle cx="820" cy="22" r="5" fill="#f59e0b"/>
+    </g>
+  </g>
+
+  <!-- Connective stream arrow -->
+  <line x1="500" y1="455" x2="500" y2="480" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 4"/>
+  <polygon points="500,485 495,475 505,475" fill="#c084fc"/>
+
+  <!-- 4. System-Level Interop & Execution Layer -->
+  <g transform="translate(60, 490)">
+    <rect width="880" height="85" rx="12" fill="#0f172a" fill-opacity="0.8" stroke="#34d399" stroke-width="1.2"/>
+    <rect x="0" y="0" width="880" height="28" rx="12" fill="#10b981" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">04 // SYSTEM EXECUTION, APIS &amp; FRONTEND TELEMETRY</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">SANDBOXED OS ACCESS</text>
+
+    <g transform="translate(20, 36)" font-family="sans-serif" font-size="11">
+      <rect x="0" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="22" fill="#f8fafc" font-weight="600">Shell &amp; Tool Runner</text>
+      <text x="170" y="22" fill="#10b981" font-family="monospace" font-size="9">[Safe Execution]</text>
+
+      <rect x="290" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="304" y="22" fill="#f8fafc" font-weight="600">External REST APIs</text>
+      <text x="445" y="22" fill="#38bdf8" font-family="monospace" font-size="9">[Async Client]</text>
+
+      <rect x="580" y="0" width="260" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="594" y="22" fill="#f8fafc" font-weight="600">Dynamic UI Telemetry</text>
+      <text x="735" y="22" fill="#c084fc" font-family="monospace" font-size="9">[Streaming State]</text>
+    </g>
+  </g>
+
+  <!-- Legend at bottom -->
+  <g transform="translate(60, 600)" font-family="monospace" font-size="10" fill="#94a3b8">
+    <circle cx="6" cy="6" r="4" fill="#10b981"/>
+    <text x="16" y="9">Implemented / Verified Integration</text>
+
+    <circle cx="280" cy="6" r="4" fill="#f59e0b"/>
+    <text x="290" y="9">Local Fallback / In-Progress</text>
+
+    <circle cx="530" cy="6" r="4" fill="#38bdf8"/>
+    <text x="540" y="9">Streaming WebSocket Channel</text>
+
+    <text x="880" y="9" text-anchor="end" fill="#64748b">ARCHITECTURE v2.4 • CYPHER</text>
+  </g>
+</svg>

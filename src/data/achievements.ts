@@ -46,3 +46,4 @@ export const achievementsData: AchievementItem[] = [
     status: "Completed",
   },
 ];
+

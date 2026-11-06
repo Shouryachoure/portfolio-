@@ -1,18 +1,41 @@
 export interface Project {
   id: string;
+  rank: 1 | 2 | 3 | 4 | 5;
   title: string;
   tagline: string;
   description: string;
   fullDescription: string;
+  vision?: string;
   coverImage?: string;
+  architectureImage?: string;
   tags: string[];
-  category: "AI & ML" | "Full-Stack" | "Systems" | "Ventures";
+  category: "AI & ML" | "Healthcare & Systems" | "HealthTech" | "Operations & SaaS" | "Sales & Automation";
   githubUrl: string;
   demoUrl: string;
-  caseStudyUrl?: string;
+  caseStudyUrl: string;
   highlights: string[];
   features?: string[];
   architecture?: string[];
+  architectureLayers?: {
+    layer: string;
+    description: string;
+    items: string[];
+  }[];
+  ecosystems?: {
+    name: string;
+    description: string;
+    capabilities: string[];
+  }[];
+  challenges?: {
+    challenge: string;
+    solution: string;
+  }[];
+  statusBreakdown?: {
+    implemented: string[];
+    planned: string[];
+  };
+  pilotLocation?: string;
+  coreProblem?: string;
   status?: string;
   featured?: boolean;
 }

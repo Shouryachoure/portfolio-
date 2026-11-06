@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { X, Download, FileText, CheckCircle2, GraduationCap, Briefcase, Mail, MapPin } from "lucide-react";
+import { X, Download, FileText, CheckCircle2, GraduationCap, Briefcase, Mail, MapPin, Layers } from "lucide-react";
 import { personalData } from "@/data/personal";
 import { educationData } from "@/data/education";
 import { skillCategories } from "@/data/skills";
@@ -105,6 +105,50 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </div>
           </div>
 
+          {/* Featured Systems Hierarchy */}
+          <div>
+            <h5 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              <Layers className="w-4 h-4 text-sky-400" /> Prioritized Software Systems
+            </h5>
+            <div className="space-y-2 text-xs">
+              <div className="p-2.5 rounded-lg bg-slate-800/40 border border-sky-500/30 flex items-center justify-between">
+                <div>
+                  <span className="font-bold text-white">1. Cypher OS</span>
+                  <span className="text-slate-400 ml-2">— Intelligent AI Assistant &amp; System Operating Environment</span>
+                </div>
+                <span className="font-mono text-[10px] text-sky-300">Flagship</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-800/40 border border-red-500/30 flex items-center justify-between">
+                <div>
+                  <span className="font-bold text-white">2. LifeLink</span>
+                  <span className="text-slate-400 ml-2">— Emergency Healthcare Coordination Platform (Nagpur Pilot)</span>
+                </div>
+                <span className="font-mono text-[10px] text-red-300">Priority 2</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-800/30 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <span className="font-bold text-white">3. FitMate</span>
+                  <span className="text-slate-400 ml-2">— Fitness &amp; Indian Structured Nutrition Management</span>
+                </div>
+                <span className="font-mono text-[10px] text-slate-400">HealthTech</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-800/30 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <span className="font-bold text-white">4. Force Fitness / Force HQ</span>
+                  <span className="text-slate-400 ml-2">— Gym Owner Operations &amp; Cashflow Control</span>
+                </div>
+                <span className="font-mono text-[10px] text-slate-400">Operations</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-800/30 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <span className="font-bold text-white">5. MB HQ</span>
+                  <span className="text-slate-400 ml-2">— Midnight Builds Lead Parser &amp; WhatsApp Workflows</span>
+                </div>
+                <span className="font-mono text-[10px] text-slate-400">Venture Tool</span>
+              </div>
+            </div>
+          </div>
+
           {/* Skills Breakdown */}
           <div>
             <h5 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
@@ -141,3 +185,4 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     </div>
   );
 }
+

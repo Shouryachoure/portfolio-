@@ -43,6 +43,28 @@ export function CommandPalette() {
 
   const commands: CommandItem[] = [
     {
+      id: "case-study-cypher",
+      title: "Cypher OS Case Study (Flagship)",
+      subtitle: "Multi-modal AI Operating Environment & Voice Pipeline",
+      icon: <Sparkles className="w-4 h-4 text-sky-400" />,
+      category: "Navigation",
+      action: () => {
+        setIsOpen(false);
+        window.location.href = "/projects/cypher-os";
+      },
+    },
+    {
+      id: "case-study-lifelink",
+      title: "LifeLink Case Study",
+      subtitle: "India-focused Emergency Healthcare & Dispatch Network",
+      icon: <ArrowRight className="w-4 h-4 text-red-400" />,
+      category: "Navigation",
+      action: () => {
+        setIsOpen(false);
+        window.location.href = "/projects/lifelink";
+      },
+    },
+    {
       id: "nav-about",
       title: "About Shourya",
       subtitle: "Read background, philosophy & education",

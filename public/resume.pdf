@@ -34,38 +34,44 @@ endobj
 endobj
 5 0 obj
 <<
-  /Length 420
+  /Length 520
 >>
 stream
 BT
 /F1 20 Tf
 50 720 Td
-(SHOURYA CHOURE - AI & Full-Stack Developer) Tj
-/F1 12 Tf
-0 -30 Td
+(SHOURYA CHOURE - AI & Full-Stack Engineer) Tj
+/F1 11 Tf
+0 -26 Td
 (Email: shourya.choure@example.com | Location: Nagpur, India) Tj
-0 -20 Td
+0 -16 Td
 (LinkedIn: linkedin.com/in/shouryachoure | GitHub: github.com/shouryachoure) Tj
-0 -40 Td
+0 -36 Td
 (EDUCATION) Tj
-0 -20 Td
+0 -16 Td
 (B.Tech in Artificial Intelligence & Machine Learning - Expected 2027) Tj
-0 -15 Td
+0 -14 Td
 (SB Jain Institute of Technology, Management & Research, RTM Nagpur University) Tj
-0 -40 Td
-(CORE SKILLS) Tj
-0 -20 Td
-(Python, TypeScript, React, Next.js, Node.js, FastAPI, PostgreSQL, Supabase, Docker) Tj
-0 -40 Td
-(PROJECTS & INITIATIVES) Tj
-0 -20 Td
-(1. LifeLink - Emergency healthcare & dispatch network) Tj
-0 -15 Td
-(2. Cypher OS - Intelligent voice AI system & agent orchestrator) Tj
-0 -15 Td
-(3. FitMate - Fitness & nutrition analytics tracking platform) Tj
-0 -15 Td
-(4. Midnight Builds - Independent digital products studio) Tj
+0 -36 Td
+(TECHNICAL COMPETENCIES) Tj
+0 -16 Td
+(Python, FastAPI, Gemini, Groq, Ollama, LiveKit, React 19, TypeScript, Node.js, Prisma, Supabase) Tj
+0 -36 Td
+(PRIORITIZED SYSTEMS & FEATURED PROJECTS) Tj
+0 -18 Td
+(1. CYPHER OS [FLAGSHIP] - Intelligent AI assistant & system operating environment) Tj
+0 -14 Td
+(   Real-time voice streaming pipeline, multi-LLM routing, and asynchronous FastAPI service mesh.) Tj
+0 -18 Td
+(2. LifeLink [PRIORITY 2] - India-focused emergency healthcare coordination network) Tj
+0 -14 Td
+(   Nagpur pilot testbed, 3 user ecosystems [Patient, Ambulance HUD, Hospital], OSRM geospatial routing.) Tj
+0 -18 Td
+(3. FitMate - Fitness & structured nutrition management platform with Indian food support.) Tj
+0 -16 Td
+(4. Force HQ - Gym owner operations & cashflow management control plane.) Tj
+0 -16 Td
+(5. MB HQ - Midnight Builds lead parsing & WhatsApp outreach automation engine.) Tj
 ET
 endstream
 endobj
@@ -83,5 +89,5 @@ trailer
   /Root 1 0 R
 >>
 startxref
-775
+885
 %%EOF

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-lifelink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030816"/>
+      <stop offset="50%" stop-color="#08142c"/>
+      <stop offset="100%" stop-color="#02040d"/>
+    </linearGradient>
+    <linearGradient id="blue-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="red-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg-lifelink)"/>
+
+  <!-- Grid overlay -->
+  <g opacity="0.08" stroke="#38bdf8" stroke-width="0.75">
+    <line x1="50" y1="0" x2="50" y2="640"/>
+    <line x1="950" y1="0" x2="950" y2="640"/>
+    <line x1="0" y1="70" x2="1000" y2="70"/>
+    <line x1="0" y1="570" x2="1000" y2="570"/>
+  </g>
+
+  <!-- Title & Pilot context -->
+  <text x="60" y="44" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">LIFELINK // EMERGENCY HEALTHCARE COORDINATION ARCHITECTURE</text>
+  <text x="60" y="62" fill="#94a3b8" font-family="monospace" font-size="11">INDIA-FOCUSED EMERGENCY DISPATCH NETWORK // PILOT: NAGPUR, MAHARASHTRA</text>
+
+  <rect x="740" y="32" width="200" height="26" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
+  <circle cx="756" cy="45" r="4" fill="#ef4444"/>
+  <text x="768" y="49" fill="#fca5a5" font-family="monospace" font-size="10">PILOT: NAGPUR [MH-31]</text>
+
+  <!-- 3 MAJOR USER ECOSYSTEMS CARDS -->
+  <!-- 1. Patient Portal -->
+  <g transform="translate(60, 95)">
+    <rect width="275" height="235" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect width="275" height="32" rx="12" fill="#0284c7" fill-opacity="0.2"/>
+    <text x="16" y="21" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">ECOSYSTEM 01: PATIENT</text>
+    <circle cx="250" cy="16" r="4" fill="#38bdf8"/>
+
+    <g transform="translate(16, 48)" font-family="sans-serif" font-size="11" fill="#e2e8f0">
+      <text x="0" y="16" font-weight="600" fill="#ffffff">One-Tap Emergency SOS</text>
+      <text x="0" y="30" fill="#94a3b8" font-size="10">Instant GPS reverse-geocoding</text>
+
+      <text x="0" y="60" font-weight="600" fill="#ffffff">Ambulance Request Workflow</text>
+      <text x="0" y="74" fill="#94a3b8" font-size="10">Automated triage category dispatch</text>
+
+      <text x="0" y="104" font-weight="600" fill="#ffffff">Hospital Discovery</text>
+      <text x="0" y="118" fill="#94a3b8" font-size="10">Proximity &amp; ICU bed verification</text>
+
+      <text x="0" y="148" font-weight="600" fill="#ffffff">Doctor Appointment Booking</text>
+      <text x="0" y="162" fill="#94a3b8" font-size="10">Non-critical consultation scheduling</text>
+    </g>
+  </g>
+
+  <!-- 2. Ambulance Operator Panel -->
+  <g transform="translate(362, 95)">
+    <rect width="275" height="235" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#f87171" stroke-width="1.2"/>
+    <rect width="275" height="32" rx="12" fill="#ef4444" fill-opacity="0.2"/>
+    <text x="16" y="21" fill="#fca5a5" font-family="monospace" font-size="11" font-weight="bold">ECOSYSTEM 02: AMBULANCE</text>
+    <circle cx="250" cy="16" r="4" fill="#f87171"/>
+
+    <g transform="translate(16, 48)" font-family="sans-serif" font-size="11" fill="#e2e8f0">
+      <text x="0" y="16" font-weight="600" fill="#ffffff">Live Dispatch Distress Queue</text>
+      <text x="0" y="30" fill="#94a3b8" font-size="10">Accept/re-route response workflow</text>
+
+      <text x="0" y="60" font-weight="600" fill="#ffffff">OSRM Route Navigation</text>
+      <text x="0" y="74" fill="#94a3b8" font-size="10">Turn-by-turn routing via OpenStreetMap</text>
+
+      <text x="0" y="104" font-weight="600" fill="#ffffff">Telemetry &amp; Live ETA Sync</text>
+      <text x="0" y="118" fill="#94a3b8" font-size="10">Broadcasting GPS coordinates every 2s</text>
+
+      <text x="0" y="148" font-weight="600" fill="#ffffff">Emergency Status Handover</text>
+      <text x="0" y="162" fill="#94a3b8" font-size="10">Vitals streaming to incoming trauma team</text>
+    </g>
+  </g>
+
+  <!-- 3. Hospital Trauma Panel -->
+  <g transform="translate(665, 95)">
+    <rect width="275" height="235" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#a78bfa" stroke-width="1.2"/>
+    <rect width="275" height="32" rx="12" fill="#8b5cf6" fill-opacity="0.2"/>
+    <text x="16" y="21" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="bold">ECOSYSTEM 03: HOSPITAL</text>
+    <circle cx="250" cy="16" r="4" fill="#a78bfa"/>
+
+    <g transform="translate(16, 48)" font-family="sans-serif" font-size="11" fill="#e2e8f0">
+      <text x="0" y="16" font-weight="600" fill="#ffffff">Incoming Patient Triage Hub</text>
+      <text x="0" y="30" fill="#94a3b8" font-size="10">Critical arrival countdown &amp; medical notes</text>
+
+      <text x="0" y="60" font-weight="600" fill="#ffffff">ICU &amp; Emergency Capacity</text>
+      <text x="0" y="74" fill="#94a3b8" font-size="10">Real-time bed availability broadcasting</text>
+
+      <text x="0" y="104" font-weight="600" fill="#ffffff">Doctor On-Call Management</text>
+      <text x="0" y="118" fill="#94a3b8" font-size="10">Shift scheduling &amp; trauma team alert</text>
+
+      <text x="0" y="148" font-weight="600" fill="#ffffff">Healthcare Network Sync</text>
+      <text x="0" y="162" fill="#94a3b8" font-size="10">Nagpur regional hospital interoperability</text>
+    </g>
+  </g>
+
+  <!-- CENTRAL CONNECTIVITY ROUTING PLANE -->
+  <g transform="translate(60, 360)">
+    <rect width="880" height="95" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect width="880" height="28" rx="12" fill="#0284c7" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">GEOSPATIAL COORDINATION &amp; DISPATCH ENGINE // OSRM &amp; LEAFLET</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">OPENSTREETMAP TILES</text>
+
+    <g transform="translate(20, 38)" font-family="sans-serif" font-size="11">
+      <rect x="0" y="0" width="265" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="20" fill="#ffffff" font-weight="600">Leaflet Geospatial Canvas</text>
+      <text x="14" y="34" fill="#94a3b8" font-size="9">Dynamic marker clusters &amp; custom pins</text>
+
+      <rect x="295" y="0" width="270" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="309" y="20" fill="#ffffff" font-weight="600">OSRM Routing Server</text>
+      <text x="309" y="34" fill="#94a3b8" font-size="9">Real-time polyline pathing &amp; speed profiles</text>
+
+      <rect x="595" y="0" width="265" height="42" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="609" y="20" fill="#ffffff" font-weight="600">Instant Geolocation Dispatch</text>
+      <text x="609" y="34" fill="#94a3b8" font-size="9">Haversine nearest unit calculation</text>
+    </g>
+  </g>
+
+  <!-- BACKEND & PERSISTENCE LAYER -->
+  <g transform="translate(60, 480)">
+    <rect width="880" height="85" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+    <rect width="880" height="28" rx="12" fill="#10b981" fill-opacity="0.15"/>
+    <text x="20" y="19" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="bold">BACKEND SERVICES, PRISMA ORM &amp; SUPABASE RELATIONAL PERSISTENCE</text>
+    <text x="860" y="19" fill="#94a3b8" font-family="monospace" font-size="10" text-anchor="end">NODE.JS + EXPRESS + TYPESCRIPT</text>
+
+    <g transform="translate(20, 36)" font-family="sans-serif" font-size="11">
+      <rect x="0" y="0" width="200" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="12" y="22" fill="#f8fafc" font-weight="600">React 19 + Vite Frontend</text>
+
+      <rect x="225" y="0" width="200" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="237" y="22" fill="#f8fafc" font-weight="600">Express.js API Router</text>
+
+      <rect x="450" y="0" width="200" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="462" y="22" fill="#f8fafc" font-weight="600">Prisma Type-Safe ORM</text>
+
+      <rect x="675" y="0" width="185" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="687" y="22" fill="#f8fafc" font-weight="600">Supabase PostgreSQL</text>
+    </g>
+  </g>
+
+  <!-- Connective Arrows -->
+  <line x1="200" y1="330" x2="200" y2="360" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="500" y1="330" x2="500" y2="360" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="800" y1="330" x2="800" y2="360" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="500" y1="455" x2="500" y2="480" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Footer status -->
+  <text x="60" y="598" fill="#64748b" font-family="monospace" font-size="10">STACK: REACT 19 • NODE.JS • PRISMA • SUPABASE • LEAFLET • OSRM • POSTGRESQL</text>
+  <text x="940" y="598" fill="#38bdf8" font-family="monospace" font-size="10" text-anchor="end">LIFELINK_ARCHITECTURE v1.8</text>
+</svg>
