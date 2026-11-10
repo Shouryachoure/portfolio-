@@ -96,7 +96,7 @@ export default function ThreeCanvas() {
       <CanvasErrorBoundary fallback={<DottedWaveFallback />}>
         <Suspense fallback={<DottedWaveFallback />}>
           <Canvas
-            camera={{ position: [0, 1.6, 5.4], fov: 44 }}
+            camera={{ position: [0.3, 0.15, 8.2], fov: 26 }}
             dpr={[1, 2]}
             gl={{
               antialias: true,
@@ -119,18 +119,17 @@ export default function ThreeCanvas() {
  * Visually replicates the undulating dotted 3D wave terrain when WebGL is disabled or unsupported.
  */
 function DottedWaveFallback() {
-  // Generate multi-octave sinusoidal rows of dots
-  const rows = 14;
-  const cols = 28;
+  const rows = 22;
+  const cols = 52;
 
   return (
     <div className="relative w-full h-[360px] sm:h-[440px] md:h-[520px] lg:h-[580px] flex items-center justify-center pointer-events-none select-none overflow-hidden">
       {/* Soft violet backdrop blur */}
-      <div className="absolute w-[320px] h-[320px] rounded-full bg-violet-600/15 blur-[90px]" />
+      <div className="absolute w-[360px] h-[360px] rounded-full bg-violet-600/15 blur-[95px]" />
 
       <svg
-        className="w-full h-full max-w-[620px] max-h-[460px] opacity-80"
-        viewBox="0 0 600 380"
+        className="w-full h-full max-w-[680px] max-h-[480px] opacity-90"
+        viewBox="0 0 680 400"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -143,25 +142,26 @@ function DottedWaveFallback() {
 
         {Array.from({ length: rows }).map((_, r) => {
           const v = r / (rows - 1); // 0 to 1
-          const zOffset = (v - 0.5) * 60;
+          const zOffset = (v - 0.5) * 70;
 
           return Array.from({ length: cols }).map((_, c) => {
             const u = c / (cols - 1); // 0 to 1
-            const x = 40 + u * 520;
+            const x = 30 + u * 620;
 
-            // Harmonious layered sinusoids
-            const wave1 = Math.sin(u * Math.PI * 2.8 + v * 1.5) * 42;
-            const wave2 = Math.cos(u * Math.PI * 1.6 - v * 2.2) * 26;
-            const y = 190 + zOffset + wave1 + wave2;
+            // Mountain-ridge silhouette matching reference
+            const peak1 = Math.exp(-Math.pow((u - 0.38) * 3.8, 2)) * 72 * (1 - Math.abs(v - 0.5) * 0.6);
+            const peak2 = Math.exp(-Math.pow((u - 0.82) * 3.2, 2)) * 52 * (1 - Math.abs(v - 0.5) * 0.6);
+            const wave = Math.sin(u * Math.PI * 3.2 - v * 2.4) * 14;
 
-            // Height-based color & opacity
-            const normalizedHeight = (wave1 + wave2 + 68) / 136;
-            const isCrest = normalizedHeight > 0.7;
-            const isMid = normalizedHeight > 0.45;
+            const y = 230 + zOffset - peak1 - peak2 + wave;
 
-            const dotColor = isCrest ? "#ffffff" : isMid ? "#c084fc" : "#7c3aed";
-            const dotOpacity = Math.max(0.2, Math.min(0.9, (1 - Math.abs(u - 0.5) * 1.4) * normalizedHeight));
-            const dotRadius = isCrest ? 1.8 : 1.3;
+            const elevation = peak1 + peak2 - wave;
+            const isCrest = elevation > 50;
+            const isMid = elevation > 25;
+
+            const dotColor = isCrest ? "#ffffff" : isMid ? "#c084fc" : "#6d28d9";
+            const dotOpacity = Math.max(0.18, Math.min(0.95, (1 - Math.abs(u - 0.5) * 1.5) * (elevation / 70 + 0.3)));
+            const dotRadius = isCrest ? 1.7 : 1.2;
 
             return (
               <circle

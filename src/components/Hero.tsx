@@ -38,8 +38,8 @@ export function Hero() {
       {/* Main Hero Container */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6 sm:py-12">
-          {/* Left Column: Typography & CTAs (6-7 cols) */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left z-10">
+          {/* Left Column: Typography & CTAs (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col justify-center text-left z-10">
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-slate-300 text-xs font-mono mb-6 w-fit">
               <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
@@ -108,8 +108,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Dotted 3D Wave & Minimalist Corner Watermark (5 cols) */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
+          {/* Right Column: Dotted 3D Wave & Minimalist Corner Watermark (6 cols) */}
+          <div className="lg:col-span-6 relative flex items-center justify-center">
             {/* Top Right Editorial Watermark Text (from reference) */}
             <div className="hidden xl:flex absolute -top-8 right-0 flex-col items-end gap-2 text-right select-none pointer-events-none opacity-40">
               <span className="text-sm font-mono text-slate-400 font-light">+</span>

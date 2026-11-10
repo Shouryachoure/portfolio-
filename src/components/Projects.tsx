@@ -35,6 +35,9 @@ export function Projects() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white tracking-tight">
               Featured Work
             </h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl">
+              A collection of real-world projects that showcase my work in AI, full-stack development, and product engineering.
+            </p>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
@@ -73,8 +76,8 @@ export function Projects() {
               <h3 className="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight mb-2">
                 CYPHER OS
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-[230px] sm:max-w-[250px]">
-                Intelligent AI assistant with voice, multi-agent orchestration and system interface.
+              <p className="text-xs text-slate-400 leading-relaxed max-w-[240px] sm:max-w-[260px]">
+                Intelligent AI assistant with voice interaction, multi-model support, and modular agent orchestration.
               </p>
             </div>
 
