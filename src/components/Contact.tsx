@@ -1,324 +1,239 @@
 "use client";
 
 import React, { useState } from "react";
-import confetti from "canvas-confetti";
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, FileText } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Mail,
+  MapPin,
+  Copy,
+  Check,
+  FileText,
+  Building2,
+  ExternalLink,
+  ArrowUpRight,
+} from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { personalData } from "@/data/personal";
 import { ResumeModal } from "./ResumeModal";
+import {
+  EditorialSectionHeader,
+  MagneticWrapper,
+  SwissStamp,
+  SWISS_EASE,
+} from "@/components/editorial/MotionPrimitives";
 
 export function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-    hp_website: "",
-  });
-
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const prefersReduced = useReducedMotion();
+  const [copiedTarget, setCopiedTarget] = useState<"personal" | "business" | null>(null);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
-  const copyEmailToClipboard = () => {
-    navigator.clipboard.writeText(personalData.socials.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const copyEmailToClipboard = (email: string, target: "personal" | "business") => {
+    navigator.clipboard.writeText(email);
+    setCopiedTarget(target);
+    setTimeout(() => {
+      setCopiedTarget((prev) => (prev === target ? null : prev));
+    }, 2500);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage("");
-
-    if (!formData.name.trim()) {
-      setStatus("error");
-      setErrorMessage("Please enter your name.");
-      return;
-    }
-
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      setStatus("error");
-      setErrorMessage("Please enter a valid email address.");
-      return;
-    }
-
-    if (!formData.subject.trim()) {
-      setStatus("error");
-      setErrorMessage("Please specify a subject for your inquiry.");
-      return;
-    }
-
-    if (!formData.message.trim() || formData.message.trim().length < 10) {
-      setStatus("error");
-      setErrorMessage("Please enter a message of at least 10 characters.");
-      return;
-    }
-
-    setStatus("submitting");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to deliver message.");
-      }
-
-      setStatus("success");
-      confetti({
-        particleCount: 70,
-        spread: 55,
-        origin: { y: 0.7 },
-        colors: ["#8b5cf6", "#c084fc", "#ffffff"],
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-        hp_website: "",
-      });
-    } catch (err: unknown) {
-      setStatus("error");
-      const errText = err instanceof Error ? err.message : "Something went wrong. Please reach out via email directly.";
-      setErrorMessage(errText);
-    }
+  const renderCopyButton = (email: string, target: "personal" | "business", label: string) => {
+    const isCopied = copiedTarget === target;
+    return (
+      <button
+        type="button"
+        onClick={() => copyEmailToClipboard(email, target)}
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#111111]/20 hover:border-[#ED252D] bg-[#F5F3EF] text-[#111111] text-[11px] font-mono transition-colors cursor-pointer shrink-0"
+        title={`Copy ${label} to clipboard`}
+        aria-label={`Copy ${label}`}
+      >
+        {isCopied ? (
+          <>
+            <Check className="w-3 h-3 text-[#ED252D]" />
+            <span className="text-[#ED252D] font-semibold">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="w-3 h-3" />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+    );
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#040407]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col items-start mb-14 pb-4 border-b border-white/[0.06]">
-          <div className="text-xs font-mono tracking-wider text-violet-400 uppercase mb-2">
-            07 / CONTACT
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white tracking-tight max-w-3xl">
-            Have an interesting opportunity?{" "}
-            <span className="text-slate-400 font-normal">
-              Let&apos;s build something meaningful.
-            </span>
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl">
-            {personalData.supportingText}
-          </p>
-        </div>
+    <section
+      id="contact"
+      className="py-20 sm:py-28 relative bg-[#F5F3EF] text-[#111111] border-b border-[#111111]/15 overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <EditorialSectionHeader
+          index="05"
+          label="CONTACT"
+          title="Let's Build Together"
+          subtitle="Open for software engineering internships, AI/ML collaborations, and ambitious full-stack product roles."
+          rightSlot={
+            <SwissStamp
+              text="OPEN FOR ROLES • 2026 • CONTACT • "
+              centerText="HI!"
+              size={96}
+            />
+          }
+        />
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Direct channels (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
-            {/* Email Card with 1-click copy */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-              <div className="flex items-center justify-between mb-2">
-                <span className="flex items-center gap-1.5 text-xs font-mono text-violet-400">
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>DIRECT INBOX</span>
+        {/* Balanced 12-Column Editorial Contact Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Primary Direct Personal Outreach Card (7 cols) */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: SWISS_EASE }}
+            className="lg:col-span-7 border-2 border-[#111111] bg-[#ECE8DF] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8"
+          >
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#ED252D] font-semibold">
+                  <Mail className="w-4 h-4" />
+                  <span>Direct Email • Internships &amp; Engineering Inquiries</span>
                 </span>
-                <button
-                  onClick={copyEmailToClipboard}
-                  className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white text-[11px] font-mono transition-colors cursor-pointer border border-white/[0.06]"
-                  title="Copy email to clipboard"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+                {renderCopyButton(personalData.socials.email, "personal", "personal email")}
               </div>
+
               <a
                 href={`mailto:${personalData.socials.email}`}
-                className="text-base font-semibold text-white hover:text-violet-300 transition-colors break-all"
+                draggable={false}
+                className="block text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-[#111111] hover:text-[#ED252D] transition-colors break-all select-text tracking-tight"
               >
                 {personalData.socials.email}
               </a>
-              <p className="text-xs text-slate-400 mt-2">
-                Fastest response for internships, engineering roles, and technical collaborations.
+
+              <p className="text-sm sm:text-base text-[#262523] leading-relaxed max-w-xl">
+                Best way to reach me for software engineering roles, AI/ML research collaborations,
+                and product development opportunities.
               </p>
             </div>
 
-            {/* Location & Relocation */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-              <span className="flex items-center gap-1.5 text-xs font-mono text-violet-400 mb-1.5">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>BASE OF OPERATIONS</span>
-              </span>
-              <div className="text-sm font-bold text-white font-heading">{personalData.location}</div>
-              <p className="text-xs text-slate-400 mt-1">
-                Open to remote, hybrid, or on-site engineering roles worldwide.
-              </p>
-            </div>
+            <div className="pt-6 border-t border-[#111111]/15 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <MagneticWrapper strength={0.18}>
+                  <a
+                    href={`mailto:${personalData.socials.email}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#ED252D] hover:bg-[#111111] text-[#F5F3EF] text-xs font-mono uppercase tracking-[0.14em] font-semibold transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Email Shourya</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </MagneticWrapper>
 
-            {/* Social channels */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-              <span className="text-xs font-mono text-slate-400 block mb-3 uppercase">
-                Verified Profiles
+                <MagneticWrapper strength={0.18}>
+                  <button
+                    type="button"
+                    onClick={() => setResumeModalOpen(true)}
+                    className="inline-flex items-center gap-2 px-4 py-3 border border-[#111111] bg-[#F5F3EF] hover:bg-[#111111] hover:text-[#F5F3EF] text-[#111111] text-xs font-mono uppercase tracking-[0.12em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#ED252D]" />
+                    <span>View Resume</span>
+                  </button>
+                </MagneticWrapper>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#57534E]">
+                <MapPin className="w-3.5 h-3.5 text-[#ED252D]" />
+                <span>{personalData.location}</span>
               </span>
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={personalData.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-lg bg-black/40 border border-white/[0.06] hover:border-white/[0.15] text-slate-300 hover:text-white text-xs font-medium transition-colors"
-                >
-                  <GithubIcon className="w-3.5 h-3.5 text-slate-400" />
-                  <span>GitHub</span>
-                </a>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Social Profiles & Studio Identity (5 cols) */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: SWISS_EASE }}
+            className="lg:col-span-5 flex flex-col justify-between gap-5"
+          >
+            {/* GitHub & LinkedIn */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <a
+                href={personalData.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-card p-5 flex items-center justify-between gap-4 group"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="p-2.5 border border-[#111111]/15 bg-[#ECE8DF] group-hover:bg-[#111111] group-hover:text-[#F5F3EF] transition-colors shrink-0">
+                    <GithubIcon className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#ED252D] font-semibold">
+                      GitHub
+                    </div>
+                    <div className="text-sm font-bold font-heading text-[#111111] truncate">
+                      github.com/shouryachoure
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[#111111] group-hover:text-[#ED252D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </a>
+
+              {personalData.socials.linkedin && (
                 <a
                   href={personalData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-lg bg-black/40 border border-white/[0.06] hover:border-white/[0.15] text-slate-300 hover:text-white text-xs font-medium transition-colors"
+                  className="editorial-card p-5 flex items-center justify-between gap-4 group"
                 >
-                  <LinkedinIcon className="w-3.5 h-3.5 text-slate-400" />
-                  <span>LinkedIn</span>
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="p-2.5 border border-[#111111]/15 bg-[#ECE8DF] group-hover:bg-[#ED252D] group-hover:text-[#F5F3EF] transition-colors shrink-0">
+                      <LinkedinIcon className="w-5 h-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono uppercase tracking-wider text-[#ED252D] font-semibold">
+                        LinkedIn
+                      </div>
+                      <div className="text-sm font-bold font-heading text-[#111111] truncate">
+                        linkedin.com/in/shourya-choure
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#111111] group-hover:text-[#ED252D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                </a>
+              )}
+            </div>
+
+            {/* Separate Midnight Builds Studio Identity */}
+            <div className="p-5 sm:p-6 border border-[#111111]/25 bg-[#ECE8DF]/55 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#111111] font-semibold">
+                  <Building2 className="w-3.5 h-3.5 text-[#ED252D]" />
+                  <span>{personalData.business.name} • Studio</span>
+                </span>
+                <a
+                  href={personalData.business.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[#ED252D] hover:underline font-semibold"
+                >
+                  <span>Visit Website</span>
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
-            </div>
-
-            {/* Resume CTA */}
-            <button
-              onClick={() => setResumeModalOpen(true)}
-              className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.1] hover:border-violet-400/40 text-slate-200 hover:text-white text-xs font-medium transition-all cursor-pointer"
-            >
-              <FileText className="w-4 h-4 text-violet-400" />
-              <span>Inspect Official Curriculum Vitae</span>
-            </button>
-          </div>
-
-          {/* Right Column: Form (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-7 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-              <div className="mb-5">
-                <h3 className="text-lg font-bold font-heading text-white">Send a Message</h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Direct submission connected to Next.js API with verification.
-                </p>
-              </div>
-
-              {status === "success" && (
-                <div className="mb-5 p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-                  <div>
-                    <strong className="block font-semibold">Message delivered successfully!</strong>
-                    <span>Shourya has received your inquiry and will respond shortly.</span>
-                  </div>
-                </div>
-              )}
-
-              {status === "error" && errorMessage && (
-                <div className="mb-5 p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
-                  <div>
-                    <strong className="block font-semibold">Notice:</strong>
-                    <span>{errorMessage}</span>
-                  </div>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-3.5">
-                <input
-                  type="text"
-                  name="hp_website"
-                  value={formData.hp_website}
-                  onChange={(e) => setFormData({ ...formData, hp_website: e.target.value })}
-                  style={{ display: "none" }}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label className="block text-[11px] font-mono text-slate-400 mb-1 uppercase">
-                      Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Alex Vance"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/[0.08] text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-violet-400 transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-mono text-slate-400 mb-1 uppercase">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="alex@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/[0.08] text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-violet-400 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-mono text-slate-400 mb-1 uppercase">
-                    Subject / Opportunity *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="AI/ML Engineering Internship Opportunity"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/[0.08] text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-violet-400 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-mono text-slate-400 mb-1 uppercase">
-                    Message *
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder="Provide details regarding the role, timeline, or engineering initiative..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/50 border border-white/[0.08] text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-violet-400 transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-200 text-black font-semibold text-xs sm:text-sm transition-all disabled:opacity-50 cursor-pointer"
+              <p className="text-xs text-[#57534E] leading-relaxed">
+                {personalData.business.description}
+              </p>
+              <div className="pt-2.5 border-t border-[#111111]/12 flex items-center justify-between gap-2 flex-wrap">
+                <a
+                  href={`mailto:${personalData.business.email}`}
+                  draggable={false}
+                  className="text-xs font-mono text-[#111111] hover:text-[#ED252D] transition-colors break-all select-text"
                 >
-                  {status === "submitting" ? (
-                    <>
-                      <div className="w-3.5 h-3.5 rounded-full border-2 border-black border-t-transparent animate-spin" />
-                      <span>Transmitting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
-              </form>
+                  {personalData.business.email}
+                </a>
+                {renderCopyButton(personalData.business.email, "business", "business email")}
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { CustomCursor } from "@/components/CustomCursor";
 import { CommandPalette } from "@/components/CommandPalette";
+import { ScrollProgressBar } from "@/components/editorial/MotionPrimitives";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space",
@@ -19,29 +20,27 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#040407",
-  colorScheme: "dark",
+  themeColor: "#F5F3EF",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Shourya Choure | AI & Machine Learning Engineer | Full-Stack Developer",
+  title: "Shourya Choure | AI/ML Engineer & Full-Stack Developer",
   description:
-    "Personal portfolio of Shourya Choure — B.Tech Artificial Intelligence & Machine Learning student, full-stack engineer, and AI product builder. Explore featured projects, 3D interactive core, technical skills, and experience.",
+    "Editorial developer portfolio of Shourya Choure — B.Tech Artificial Intelligence & Machine Learning student at SB Jain Institute of Technology, Management & Research, full-stack developer, and software engineer.",
   keywords: [
     "Shourya Choure",
-    "AI Engineer",
-    "Machine Learning",
+    "AI/ML Engineer",
     "Full-Stack Developer",
+    "Software Engineer",
     "Next.js Developer",
-    "Three.js Portfolio",
-    "Nagpur AI Engineer",
     "Python FastAPI",
     "Midnight Builds",
+    "CYPHER OS",
     "LifeLink",
-    "Cypher OS",
-    "Software Engineering Intern",
+    "FITMATE",
   ],
   authors: [{ name: "Shourya Choure", url: "https://github.com/shouryachoure" }],
   creator: "Shourya Choure",
@@ -51,9 +50,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Shourya Choure | AI & Machine Learning Engineer | Full-Stack Developer",
+    title: "Shourya Choure | AI/ML Engineer & Full-Stack Developer",
     description:
-      "Engineering the future, one idea at a time. AI & Machine Learning Engineer, Full-Stack Developer, and AI Product Builder.",
+      "AI/ML Engineer, Full-Stack Developer, and Software Engineer. Exploring intelligent systems, voice agents, and modern web architecture.",
     url: "https://shouryachoure.dev",
     siteName: "Shourya Choure Portfolio",
     images: [
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Shourya Choure — Futuristic Developer Portfolio",
+        alt: "Shourya Choure — Creative Developer Portfolio",
       },
     ],
     locale: "en_US",
@@ -69,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shourya Choure | AI & Machine Learning Engineer",
+    title: "Shourya Choure | AI/ML Engineer & Full-Stack Developer",
     description:
-      "Engineering the future, one idea at a time. Explore featured AI/ML systems and full-stack software products.",
+      "AI/ML Engineer, Full-Stack Developer, and Software Engineer. Explore featured projects and engineering case studies.",
     images: ["/og-image.svg"],
   },
   icons: {
@@ -91,14 +90,18 @@ export default function RootLayout({
     "@type": "Person",
     name: "Shourya Choure",
     url: "https://shouryachoure.dev",
-    jobTitle: "AI & Machine Learning Engineer | Full-Stack Developer",
+    sameAs: [
+      "https://github.com/shouryachoure",
+      "https://www.linkedin.com/in/shourya-choure",
+    ],
+    jobTitle: "AI/ML Engineer | Full-Stack Developer | Software Engineer",
     worksFor: {
       "@type": "Organization",
       name: "Midnight Builds",
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "SB Jain Institute of Technology, Management & Research, Nagpur",
+      name: "SB Jain Institute of Technology, Management & Research",
     },
     knowsAbout: [
       "Artificial Intelligence",
@@ -120,14 +123,18 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} dark scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#040407] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-white">
+      <body className="min-h-screen bg-[#F5F3EF] text-[#111111] antialiased selection:bg-[#ED252D] selection:text-[#F5F3EF]">
+        <ScrollProgressBar />
         <CustomCursor />
         <CommandPalette />
         {children}

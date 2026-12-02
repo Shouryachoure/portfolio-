@@ -1,63 +1,68 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://shouryachoure.dev";
-  const lastModified = new Date();
 
   return [
     {
-      url: `${baseUrl}/`,
-      lastModified,
+      url: baseUrl,
+      lastModified: new Date(),
       changeFrequency: "weekly",
-      priority: 1.0,
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/projects`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/projects/cypher-os`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.95,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/projects/lifelink`,
-      lastModified,
-      changeFrequency: "weekly",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/#projects`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
+      url: `${baseUrl}/projects/fitmate`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/projects/force-fitness`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/#about`,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/#skills`,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/#experience`,
-      lastModified,
+      url: `${baseUrl}/#projects`,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#education`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/#contact`,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.7,
     },
   ];
 }

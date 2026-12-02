@@ -1,48 +1,40 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
+import { Skills } from "@/components/Skills";
 import { Experience } from "@/components/Experience";
-import { Education } from "@/components/Education";
-import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#040407] text-slate-100 flex flex-col selection:bg-violet-500/30 selection:text-white">
-      {/* Floating Glassmorphic Navbar */}
+    <div className="relative min-h-screen bg-[#F5F3EF] text-[#111111] flex flex-col overflow-x-clip selection:bg-[#ED252D] selection:text-[#F5F3EF]">
+      {/* Sticky Swiss Navigation Bar */}
       <Navbar />
 
-      {/* Main Content Area */}
+      {/* Main Content Sections */}
       <main className="flex-1 w-full flex flex-col">
-        {/* Hero Section with 3D Centerpiece */}
+        {/* Waving Poster Hero & Identity Strip */}
         <Hero />
 
-        {/* About Section */}
+        {/* Editorial About & Architecture Diagram */}
         <About />
 
-        {/* Technical Skills Section */}
-        <Skills />
-
-        {/* Featured Projects Section with Interactive Modals */}
+        {/* Selected Projects Showcase */}
         <Projects />
 
-        {/* Experience Section */}
+        {/* Verified Technical Stack & Ticker */}
+        <Skills />
+
+        {/* Animated Journey & Academics Timeline */}
         <Experience />
 
-        {/* Education Section */}
-        <Education />
-
-        {/* Achievements Section */}
-        <Achievements />
-
-        {/* Contact Section with Functional Submission */}
+        {/* Contact Channels & Direct Dispatch Form */}
         <Contact />
       </main>
 
-      {/* Footer */}
+      {/* Editorial Footer */}
       <Footer />
     </div>
   );

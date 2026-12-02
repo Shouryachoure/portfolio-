@@ -5,13 +5,18 @@ export interface Project {
   tagline: string;
   description: string;
   fullDescription: string;
+  problemStatement?: string;
   vision?: string;
   coverImage?: string;
   architectureImage?: string;
   tags: string[];
-  category: "AI & ML" | "Healthcare & Systems" | "HealthTech" | "Operations & SaaS" | "Sales & Automation";
+  wheelTags?: string[];
+  category: string;
+  wheelCategory?: string;
   githubUrl: string;
+  repoUrl?: string;
   demoUrl: string;
+  relatedWebsite?: string;
   caseStudyUrl: string;
   highlights: string[];
   features?: string[];
@@ -79,13 +84,12 @@ export interface EducationItem {
 
 export interface AchievementItem {
   id: string;
+  number: string;
+  category: string;
   title: string;
-  organization: string;
-  year: string;
-  category: "Hackathon" | "Certification" | "Academic" | "Competition" | "Open Source";
   description: string;
-  status: "Verified" | "In Progress" | "Completed";
-  link?: string;
+  image: string;
+  institution?: string;
 }
 
 export interface SocialLinks {
@@ -96,6 +100,14 @@ export interface SocialLinks {
   resume: string;
 }
 
+export interface BusinessIdentity {
+  name: string;
+  role: string;
+  description: string;
+  website: string;
+  email: string;
+}
+
 export interface PersonalInfo {
   name: string;
   headline: string;
@@ -104,6 +116,7 @@ export interface PersonalInfo {
   supportingText: string;
   location: string;
   socials: SocialLinks;
+  business: BusinessIdentity;
   philosophy: string;
   aboutText: string[];
   interests: string[];

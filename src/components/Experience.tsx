@@ -1,105 +1,197 @@
 "use client";
 
-import React from "react";
-import { Briefcase, ExternalLink, CheckCircle2 } from "lucide-react";
+import React, { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Briefcase, GraduationCap, ExternalLink, CheckCircle2, BookOpen } from "lucide-react";
 import { experienceData } from "@/data/experience";
+import { educationData } from "@/data/education";
+import { EditorialSectionHeader, SWISS_EASE } from "@/components/editorial/MotionPrimitives";
 
 export function Experience() {
+  const prefersReduced = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const spineScaleY = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
+
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#040407]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col items-start mb-14 pb-4 border-b border-white/[0.06]">
-          <div className="text-xs font-mono tracking-wider text-violet-400 uppercase mb-2">
-            04 / EXPERIENCE
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white tracking-tight">
-            Where I&apos;ve Built<span className="text-violet-400">.</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl">
-            Real-world product engineering, client software implementations, and practical hands-on development.
-          </p>
-        </div>
+    <section
+      id="experience"
+      className="py-20 sm:py-28 relative bg-[#ECE8DF]/45 text-[#111111] border-b border-[#111111]/15 overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <EditorialSectionHeader
+          index="04"
+          label="JOURNEY & EXPERIENCE"
+          title="Where I've Built"
+          subtitle="Combining independent product development with formal undergraduate engineering training in artificial intelligence and machine learning."
+        />
 
-        {/* Timeline Layout */}
-        <div className="relative pl-6 sm:pl-8 border-l border-white/[0.08] space-y-10">
+        {/* Animated Vertical Timeline */}
+        <div ref={timelineRef} className="relative pl-7 sm:pl-10 space-y-12">
+          {/* Static background guide line */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[9px] sm:left-[11px] top-2 bottom-2 w-[2px] bg-[#111111]/15"
+          />
+          {/* Scroll-driven animated red ink line */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-[9px] sm:left-[11px] top-2 bottom-2 w-[2px] bg-[#ED252D] origin-top"
+            style={{ scaleY: prefersReduced ? 1 : spineScaleY }}
+          />
+
+          {/* 1. Independent Development Experience Entries */}
           {experienceData.map((exp, idx) => (
-            <div key={idx} className="relative group">
-              {/* Timeline Node Point */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-[#040407] border border-violet-400">
-                <div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-              </div>
+            <motion.article
+              key={`exp-${idx}`}
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, ease: SWISS_EASE }}
+              className="relative"
+            >
+              {/* Timeline registration node */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[26px] sm:-left-[36px] top-6 w-4 h-4 rounded-full bg-[#F5F3EF] border-2 border-[#ED252D] flex items-center justify-center"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ED252D]" />
+              </span>
 
-              {/* Experience Card */}
-              <div className="p-6 sm:p-7 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-violet-500/30 transition-all">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <h3 className="text-lg sm:text-xl font-bold font-heading text-white">
-                        {exp.role}
-                      </h3>
+              <div className="editorial-card p-6 sm:p-8">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-[#111111]/12">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ED252D] text-[#F5F3EF] text-[10px] font-mono uppercase tracking-[0.16em] font-semibold">
+                        <Briefcase className="w-3 h-3" />
+                        <span>Development Experience</span>
+                      </span>
                       {exp.statusBadge && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-[10px] font-mono">
+                        <span className="px-2.5 py-0.5 border border-[#111111]/25 bg-[#ECE8DF] text-[#111111] text-[10px] font-mono uppercase tracking-wider">
                           {exp.statusBadge}
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-sm font-medium text-violet-300">
-                        {exp.organization}
-                      </span>
+
+                    <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#111111] uppercase tracking-tight pt-1">
+                      {exp.role}
+                    </h3>
+
+                    <div className="flex items-center gap-2 text-sm font-medium text-[#262523]">
+                      <span>{exp.organization}</span>
                       {exp.link && (
                         <a
                           href={exp.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-slate-400 hover:text-white transition-colors"
-                          title="Visit Midnight Builds"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-[#ED252D] hover:underline"
+                          title={`Visit ${exp.organization}`}
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Website</span>
+                          <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:items-end text-xs font-mono text-slate-400">
-                    <span className="text-slate-300 font-semibold">{exp.period}</span>
-                    <span className="text-slate-500 mt-0.5">{exp.location}</span>
+                  <div className="md:text-right font-mono text-xs shrink-0">
+                    <div className="font-bold text-[#111111] uppercase tracking-wider">
+                      {exp.period}
+                    </div>
+                    <div className="text-[#57534E] mt-1">{exp.location}</div>
                   </div>
                 </div>
 
-                {/* Bullets */}
-                <ul className="space-y-2 mt-5 text-xs sm:text-sm text-slate-300">
+                {/* Verified Scope List */}
+                <ul className="mt-5 space-y-2.5 text-sm text-[#262523]">
                   {exp.description.map((bullet, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-violet-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#ED252D] shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{bullet}</span>
                     </li>
                   ))}
                 </ul>
 
-                {/* Tags */}
-                <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                <div className="mt-6 pt-4 border-t border-[#111111]/12 flex flex-wrap gap-1.5">
                   {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.06] text-[11px] font-mono text-slate-400"
-                    >
+                    <span key={tag} className="editorial-pill">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.article>
           ))}
-        </div>
 
-        {/* Note on Transparency */}
-        <div className="mt-10 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] max-w-xl flex items-center gap-2.5 text-xs text-slate-400">
-          <Briefcase className="w-4 h-4 text-violet-400 shrink-0" />
-          <span>
-            Dates and venture details are kept verified and editable in <code className="text-slate-300 font-mono">src/data/experience.ts</code> without fabricated claims.
-          </span>
+          {/* 2. Undergraduate Education Milestone */}
+          <motion.article
+            id="education"
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: SWISS_EASE }}
+            className="relative"
+          >
+            {/* Timeline registration node */}
+            <span
+              aria-hidden="true"
+              className="absolute -left-[26px] sm:-left-[36px] top-6 w-4 h-4 rounded-full bg-[#F5F3EF] border-2 border-[#111111] flex items-center justify-center"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
+            </span>
+
+            <div className="editorial-card p-6 sm:p-8">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-[#111111]/12">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#111111] text-[#F5F3EF] text-[10px] font-mono uppercase tracking-[0.16em] font-semibold">
+                    <GraduationCap className="w-3 h-3 text-[#ED252D]" />
+                    <span>Undergraduate Engineering</span>
+                  </span>
+
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#111111] uppercase tracking-tight pt-1">
+                    {educationData.degree} in {educationData.specialization}
+                  </h3>
+
+                  <div className="text-sm font-medium text-[#262523]">
+                    {educationData.institution}
+                  </div>
+                  <div className="text-xs font-mono text-[#57534E]">
+                    Affiliated with {educationData.university}
+                  </div>
+                </div>
+
+                <div className="md:text-right font-mono text-xs shrink-0">
+                  <div className="font-bold text-[#ED252D] uppercase tracking-wider">
+                    Expected Graduation: {educationData.expectedGraduation}
+                  </div>
+                  <div className="text-[#57534E] mt-1">{educationData.location}</div>
+                </div>
+              </div>
+
+              {/* Relevant Coursework */}
+              <div className="mt-5">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#57534E] mb-3">
+                  <BookOpen className="w-3.5 h-3.5 text-[#ED252D]" />
+                  <span>Relevant Technical Coursework</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  {educationData.coursework.map((course) => (
+                    <div
+                      key={course}
+                      className="p-2.5 border border-[#111111]/15 bg-[#ECE8DF]/55 text-xs font-medium text-[#111111] flex items-center gap-2"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#ED252D] shrink-0" />
+                      <span>{course}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.article>
         </div>
       </div>
     </section>

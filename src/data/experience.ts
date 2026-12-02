@@ -1,13 +1,14 @@
 import { ExperienceItem } from "@/types";
+import { personalData } from "./personal";
 
 export const experienceData: ExperienceItem[] = [
   {
     role: "Freelance Developer",
-    organization: "Midnight Builds",
+    organization: personalData.business.name,
     // EDITABLE: Adjust your start and end dates below
     period: "2024 — Present",
     location: "Remote / Nagpur, India",
-    link: "https://midnightbuildsdev.ai.studio/",
+    link: personalData.business.website,
     statusBadge: "Active Venture",
     isCurrent: true,
     description: [

@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-accent-red: var(--accent-red);
+}
+
 @layer base {
   :root {
-    --background: #040407;
-    --foreground: #f8fafc;
+    --paper: #f5f3ef;
+    --paper-alt: #ece8df;
+    --ink: #111111;
+    --ink-soft: #262523;
+    --ink-muted: #57534e;
+    --accent-red: #ed252d;
+    --accent-red-deep: #c81920;
+
+    /* Shared UI / Shadcn token mappings */
+    --background: #f5f3ef;
+    --foreground: #111111;
+    --muted: #ece8df;
+    --muted-foreground: #57534e;
+    --primary: #ed252d;
+
     --font-space-grotesk: var(--font-space), "Space Grotesk", sans-serif;
     --font-inter: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(17, 17, 17, 0.14);
   }
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    background-color: #040407;
+    color-scheme: light;
+    background-color: var(--paper);
+    color: var(--ink);
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-inter);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -28,49 +55,124 @@
   }
 
   ::selection {
-    background-color: rgba(139, 92, 246, 0.35);
-    color: #ffffff;
+    background-color: #ed252d;
+    color: #f5f3ef;
   }
 }
 
-/* Subtle, Restrained Surface Cards */
+/* Typography Families */
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-space-grotesk);
+}
+
+.font-mono {
+  font-family: var(--font-mono-code);
+}
+
+/* Subtle paper grain overlay using inline SVG noise */
+.paper-grain {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.swiss-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Shared Editorial Surfaces */
 .editorial-card {
-  background: rgba(12, 12, 18, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #f5f3ef;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-card:hover {
-  background: rgba(16, 16, 24, 0.85);
-  border-color: rgba(167, 139, 250, 0.25);
+  border-color: #111111;
+  box-shadow: 6px 6px 0px #ed252d;
+  transform: translate(-2px, -2px);
 }
 
 .editorial-pill {
-  background: rgba(15, 15, 22, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #ece8df;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  font-family: var(--font-mono-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #111111;
 }
 
-/* Minimal Custom Scrollbar */
+/* Minimal Swiss Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #040407;
+  background: #ece8df;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e1e28;
+  background: rgba(17, 17, 17, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
+  background: #ed252d;
 }
 
-/* Typography Headings */
-h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-space-grotesk);
+/* Infinite Ticker Animation for Skills */
+@keyframes swiss-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-swiss-marquee {
+  animation: swiss-marquee 32s linear infinite;
+}
+
+.animate-swiss-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-swiss-marquee,
+  .animate-slow-spin {
+    animation: none !important;
+  }
+  .editorial-card:hover {
+    transform: none;
+  }
 }

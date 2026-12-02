@@ -1,0 +1,44 @@
+<svg width="870" height="600" viewBox="0 0 870 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="870" height="600" fill="#06060A"/>
+  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+    <line x1="72" y1="0" x2="72" y2="600"/>
+    <line x1="435" y1="0" x2="435" y2="600"/>
+    <line x1="798" y1="0" x2="798" y2="600"/>
+    <line x1="0" y1="90" x2="870" y2="90"/>
+    <line x1="0" y1="510" x2="870" y2="510"/>
+  </g>
+  <rect x="36" y="36" width="798" height="528" rx="12" stroke="rgba(255,255,255,0.08)"/>
+
+  <text x="72" y="72" fill="#A78BFA" font-family="monospace" font-size="14" letter-spacing="3">MILESTONE 02</text>
+  <text x="798" y="72" text-anchor="end" fill="#64748B" font-family="monospace" font-size="13" letter-spacing="2">B.TECH // AI &amp; ML</text>
+
+  <!-- Neural & Algorithmic Layer Geometry -->
+  <g stroke="rgba(167,139,250,0.28)" stroke-width="1.2">
+    <line x1="470" y1="185" x2="600" y2="235"/>
+    <line x1="470" y1="185" x2="600" y2="315"/>
+    <line x1="470" y1="275" x2="600" y2="235"/>
+    <line x1="470" y1="275" x2="600" y2="315"/>
+    <line x1="470" y1="365" x2="600" y2="235"/>
+    <line x1="470" y1="365" x2="600" y2="315"/>
+    <line x1="600" y1="235" x2="730" y2="275"/>
+    <line x1="600" y1="315" x2="730" y2="275"/>
+  </g>
+  <circle cx="470" cy="185" r="9" fill="#0A0A12" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="470" cy="275" r="9" fill="#0A0A12" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="470" cy="365" r="9" fill="#0A0A12" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="600" cy="235" r="11" fill="rgba(139,92,246,0.18)" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="600" cy="315" r="11" fill="rgba(139,92,246,0.18)" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="730" cy="275" r="13" fill="rgba(139,92,246,0.26)" stroke="#F8FAFC" stroke-width="2"/>
+
+  <!-- Concentric arcs -->
+  <path d="M 435 450 A 190 190 0 0 1 770 450" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 5"/>
+
+  <text x="72" y="218" fill="#FFFFFF" font-family="sans-serif" font-size="76" font-weight="700" letter-spacing="-2">02</text>
+  <line x1="72" y1="246" x2="180" y2="246" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="72" y="294" fill="#F8FAFC" font-family="sans-serif" font-size="28" font-weight="600" letter-spacing="0.5">ACADEMIC</text>
+  <text x="72" y="332" fill="#CBD5E1" font-family="sans-serif" font-size="28" font-weight="600" letter-spacing="0.5">JOURNEY</text>
+  <text x="72" y="376" fill="#94A3B8" font-family="monospace" font-size="13">SB JAIN INSTITUTE OF TECHNOLOGY</text>
+
+  <text x="72" y="538" fill="#64748B" font-family="monospace" font-size="12" letter-spacing="2">MACHINE LEARNING  /  ALGORITHMS  /  SOFTWARE ENGINEERING</text>
+</svg>
+
